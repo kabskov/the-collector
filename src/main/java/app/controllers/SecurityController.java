@@ -11,6 +11,7 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import io.javalin.http.Context;
+import io.javalin.http.HandlerType;
 import jakarta.persistence.EntityManagerFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -63,6 +64,7 @@ public class SecurityController {
     }
 
     public void authenticate(Context ctx) {
+        if (ctx.method() == HandlerType.OPTIONS) return; // Preflight doesn't have a token.
         if (ctx.routeRoles().contains(Role.ANYONE)) return; // Open routes.
         String header = ctx.header("Authorization");
         if (header == null || !header.startsWith("Bearer ")) {
@@ -80,6 +82,7 @@ public class SecurityController {
     }
 
     public void authorize(Context ctx) {
+        if (ctx.method() == HandlerType.OPTIONS) return; // Preflight doesn't have a token.
         if (ctx.routeRoles().contains(Role.ANYONE)) return; // Open routes.
         Role role = ctx.attribute("role");
         if (!ctx.routeRoles().contains(role)) {
