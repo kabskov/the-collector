@@ -18,6 +18,12 @@ public class ApplicationConfig {
     private static Routes routes;
 
     public static void configuration(JavalinConfig config) {
+        config.bundledPlugins.enableCors(cors ->
+                cors.addRule(rule -> {
+                    rule.anyHost();
+                })
+        );
+        config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
         config.router.contextPath = "/api/v1";
         config.http.defaultContentType = "application/json";
         config.router.apiBuilder(routes.getRoutes());
