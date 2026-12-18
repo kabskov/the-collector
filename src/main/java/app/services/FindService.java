@@ -15,6 +15,8 @@ import jakarta.persistence.EntityManagerFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -81,6 +83,7 @@ public class FindService {
             find.setDate(findDTO.getDate());
         }
         if (findDTO.getPhotoURL() != null) {
+            validatePhotoURL(findDTO.getPhotoURL());
             find.setPhotoURL(findDTO.getPhotoURL());
         }
         if (findDTO.getNote() != null) {
@@ -96,6 +99,12 @@ public class FindService {
                 Category category = categoryDAO.getById(id);
                 find.addCategory(category);
             }
+        }
+
+        String findSpotKeyword = findDTO.getFindSpotKeyword();
+        if (findSpotKeyword != null && !findSpotKeyword.isBlank()) {
+            FindSpotDTO findSpotDTO = findSpotService.getFindSpotDetails(findSpotKeyword);
+            find.setFindSpot(FindSpotMapper.convertToFindSpot(findSpotDTO));
         }
 
         findDAO.update(find);
@@ -117,6 +126,21 @@ public class FindService {
         }
         if (findDTO.getPhotoURL() == null || findDTO.getPhotoURL().isBlank()) {
             throw new ApiException(400, "Photo URL is required");
+        }
+        validatePhotoURL(findDTO.getPhotoURL());
+    }
+
+    private void validatePhotoURL(String photoURL) {
+        if (photoURL.length() > 255) {
+            throw new ApiException(400, "Photo URL is too long (max 255 characters)");
+        }
+        try {
+            URI uri = new URI(photoURL);
+            if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null) {
+                throw new ApiException(400, "Photo URL must be a valid https link");
+            }
+        } catch (URISyntaxException e) {
+            throw new ApiException(400, "Photo URL must be a valid https link");
         }
     }
 }
