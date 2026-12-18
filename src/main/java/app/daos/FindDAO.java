@@ -2,6 +2,7 @@ package app.daos;
 
 import app.entities.Category;
 import app.entities.Find;
+import app.entities.FindSpot;
 import app.exceptions.ApiException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -125,6 +126,10 @@ public class FindDAO implements IDAO<Find, Long> {
                 existingFind.getCategories().clear();
                 for (Category category : find.getCategories()) {
                     existingFind.addCategory(category);
+                }
+                FindSpot newSpot = find.getFindSpot();
+                if (newSpot != null && newSpot.getId() == null) {
+                    existingFind.setFindSpot(newSpot);
                 }
                 em.getTransaction().commit();
             } catch (ApiException e) {

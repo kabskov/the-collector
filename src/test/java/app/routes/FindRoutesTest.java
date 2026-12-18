@@ -26,7 +26,7 @@ public class FindRoutesTest extends RouteTestBase {
         given()
                 .header("Authorization", "Bearer " + token)
                 .contentType(ContentType.JSON)
-                .body(Map.of("date", "2026-10-10", "photoURL", "url", "categoryIds",
+                .body(Map.of("date", "2026-10-10", "photoURL", "https://billedeafsten", "categoryIds",
                         List.of(testData.categories.get(2).getId())))
                 .when()
                 .post("/finds")
@@ -40,7 +40,7 @@ public class FindRoutesTest extends RouteTestBase {
     void registerFindWithoutLogin() {
         given()
                 .contentType(ContentType.JSON)
-                .body(Map.of("date", "2026-10-10", "photoURL", "url", "categoryIds",
+                .body(Map.of("date", "2026-10-10", "photoURL", "https://billedeafsten", "categoryIds",
                         List.of(testData.categories.get(2).getId())))
                 .when()
                 .post("/finds")
@@ -75,7 +75,7 @@ public class FindRoutesTest extends RouteTestBase {
         given()
                 .header("Authorization", "Bearer " + token)
                 .contentType(ContentType.JSON)
-                .body(Map.of("date", "2026-10-10", "photoURL", "url"))
+                .body(Map.of("date", "2026-10-10", "photoURL", "https://billedeafsten"))
                 .when()
                 .post("/finds")
                 .then()
@@ -92,7 +92,7 @@ public class FindRoutesTest extends RouteTestBase {
         given()
                 .header("Authorization", "Bearer " + token)
                 .contentType(ContentType.JSON)
-                .body(Map.of("date", "2026-10-10", "photoURL", "url", "categoryIds", List.of(99999L)))
+                .body(Map.of("date", "2026-10-10", "photoURL", "https://billedeafsten", "categoryIds", List.of(99999L)))
                 .when()
                 .post("/finds")
                 .then()
@@ -272,7 +272,7 @@ public class FindRoutesTest extends RouteTestBase {
         given()
                 .header("Authorization", "Bearer " + token)
                 .contentType(ContentType.JSON)
-                .body(Map.of("date", "2026-10-10", "photoURL", "url", "categoryIds",
+                .body(Map.of("date", "2026-10-10", "photoURL", "https://billedeafsten", "categoryIds",
                         List.of(testData.categories.getFirst().getId()), "findSpotKeyword", findSpot))
                 .when()
                 .post("/finds")
@@ -289,7 +289,7 @@ public class FindRoutesTest extends RouteTestBase {
         given()
                 .header("Authorization", "Bearer " + token)
                 .contentType(ContentType.JSON)
-                .body(Map.of("date", "2026-10-10", "photoURL", "url", "categoryIds",
+                .body(Map.of("date", "2026-10-10", "photoURL", "https://billedeafsten", "categoryIds",
                         List.of(testData.categories.getFirst().getId())))
                 .when()
                 .post("/finds")
@@ -309,7 +309,7 @@ public class FindRoutesTest extends RouteTestBase {
         given()
                 .header("Authorization", "Bearer " + token)
                 .contentType(ContentType.JSON)
-                .body(Map.of("date", "2026-10-10", "photoURL", "url", "categoryIds",
+                .body(Map.of("date", "2026-10-10", "photoURL", "https://billedeafsten", "categoryIds",
                         List.of(testData.categories.get(2).getId()), "findSpotKeyword", findSpot))
                 .when()
                 .post("/finds")
@@ -329,7 +329,7 @@ public class FindRoutesTest extends RouteTestBase {
         given()
                 .header("Authorization", "Bearer " + token)
                 .contentType(ContentType.JSON)
-                .body(Map.of("photoURL", "url", "categoryIds", List.of(testData.categories.get(2).getId())))
+                .body(Map.of("photoURL", "https://billedeafsten", "categoryIds", List.of(testData.categories.get(2).getId())))
                 .when()
                 .post("/finds")
                 .then()
@@ -366,7 +366,7 @@ public class FindRoutesTest extends RouteTestBase {
         given()
                 .header("Authorization", "Bearer " + token)
                 .contentType(ContentType.JSON)
-                .body(Map.of("date", "2026-10-10", "photoURL", "url", "categoryIds",
+                .body(Map.of("date", "2026-10-10", "photoURL", "https://billedeafsten", "categoryIds",
                         List.of(testData.categories.get(2).getId())))
                 .when()
                 .post("/finds")

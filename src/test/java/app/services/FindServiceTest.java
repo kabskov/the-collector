@@ -37,7 +37,7 @@ class FindServiceTest {
         Long userId = testData.users.getFirst().getId();
         List<Long> categoryIds = List.of(testData.categories.get(0).getId(), testData.categories.get(2).getId());
         FindDTO findDTO = new FindDTO(null, LocalDate.of(2026, 10, 4), "En ny sten",
-                "billedeafsten", userId, categoryIds, null, null);
+                "https://billedeafsten", userId, categoryIds, null, null);
 
         FindDTO returnedFindDTO = findService.registerFind(userId, findDTO);
 
@@ -53,7 +53,7 @@ class FindServiceTest {
         Long userId = testData.users.get(1).getId();
         List<Long> categoryIds = List.of(testData.categories.get(3).getId());
         FindDTO findDTO = new FindDTO(null, LocalDate.of(2026, 10, 10), note,
-                "billedeafstenen", userId, categoryIds, null, null);
+                "https://billedeafstenen", userId, categoryIds, null, null);
 
         FindDTO returnedFindDTO = findService.registerFind(userId, findDTO);
         Find find = findDAO.getById(returnedFindDTO.getFindId());
