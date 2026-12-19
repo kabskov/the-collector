@@ -249,8 +249,8 @@ When creating a user, send `name`, `email` and `password`. The role is always se
 }
 ```
 
-- **POST /finds:** `date` is required and must be written as `yyyy-MM-dd`, for example `2026-07-12`. `photoURL` and at least one id in `categoryIds` are also required. `note` and `findSpotKeyword` are optional. The user id comes from the token. `findId` and `findSpotName` are set by the server.
-- **PATCH:** All fields are optional, and only the fields that are sent are changed. If `categoryIds` is sent, it replaces the old list and must not be empty. The find spot cannot be changed after the find has been created.
+- **POST /finds:** `date` is required and must be written as `yyyy-MM-dd`, for example `2026-07-12`. `photoURL` and at least one id in `categoryIds` are also required. `note` and `findSpotKeyword` are optional. `photoURL` must be an https address with a maximum of 255 characters. The user id comes from the token. `findId` and `findSpotName` are set by the server.
+- **PATCH:** All fields are optional, and only the fields that are sent are changed. If `categoryIds` is sent, it replaces the old list and must not be empty.
 - **Responses:** `findSpotName` is `null` if the find has no find spot, `note` is an empty string if no note was given, and `findSpotKeyword` is always `null`.
 
 ## Errors
@@ -261,14 +261,14 @@ All errors use the same format:
 { "status": Number, "msg": String }
 ```
 
-| Status | Example messages | When |
-|---|---|---|
-| 400 | "Name is required", "Email is required", "Password is required", "Date is required", "Photo URL is required", "A find must have at least one category" | Missing or invalid input |
-| 401 | "Wrong email or password", "Missing token", "Invalid or expired token" | Login fails, or the token is missing or invalid |
-| 403 | "Forbidden" | Wrong role, or the `userId` in the URL is not your own |
-| 404 | "Find with id X not found", "Category with id X not found", "No location found for keyword: X" | The resource does not exist (or belongs to another user) |
-| 409 | "Email already in use" | The email is already registered |
-| 502 | "External API returned status X" | The find spot lookup (Nominatim) fails |
+| Status | Example messages                                                                                                                                                                                                        | When |
+|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---|
+| 400 | "Name is required", "Email is required", "Password is required", "Date is required", "Photo URL is required", "Photo URL must be a valid https link", "Photo URL is too long", "A find must have at least one category" | Missing or invalid input |
+| 401 | "Wrong email or password", "Missing token", "Invalid or expired token"                                                                                                                                                  | Login fails, or the token is missing or invalid |
+| 403 | "Forbidden"                                                                                                                                                                                                             | Wrong role, or the `userId` in the URL is not your own |
+| 404 | "Find with id X not found", "Category with id X not found", "No location found for keyword: X"                                                                                                                          | The resource does not exist (or belongs to another user) |
+| 409 | "Email already in use"                                                                                                                                                                                                  | The email is already registered |
+| 502 | "External API returned status X"                                                                                                                                                                                        | The find spot lookup (Nominatim) fails |
 
 ---
 
@@ -403,7 +403,7 @@ The tests run against a real PostgreSQL database that Testcontainers starts in D
 - **No image upload.** Only a URL is stored.
 - **No filtering or sorting endpoints.** The DAO can already query finds by date, category and find spot, but these queries are not connected to any endpoints.
 - **No validation of password length or email format yet.** Only that the fields are present.
-- **The find spot cannot be changed** after a find has been created.
+- **The find spot can be changed** after a find has been created but the old find spot remains as an unused row in the database.
 - **Invalid JSON returns 500.** If the request body cannot be read, for example because a date is written without a leading zero (`2026-7-12` instead of `2026-07-12`), the API responds with 500 instead of 400. Dates must be written as `yyyy-MM-dd`.
 
 ## Future ideas
